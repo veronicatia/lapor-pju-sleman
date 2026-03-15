@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class ReportCategory extends Model
+{
+    protected $fillable = [
+        'name',
+        'image',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+    
+    
+
+    public function reports()
+    {
+        
+        //satu kategori bisa memiliki banyak laporan
+        return $this->hasMany(Report::class, 'report_category_id');
+    }
+}
