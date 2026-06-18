@@ -10,10 +10,13 @@
     </div>
 
     <h6 class="fw-bold text-center mb-2 mt-4">
-        Yeay! Laporan kamu berhasil dibuat
+        Yeay! Laporan Anda berhasil dibuat
     </h6>
     <p class="text-center mb-4">
-        Kamu bisa melihat laporan yang dibuat di halaman laporan
+        Anda bisa melihat laporan yang dibuat di halaman laporan
+    </p>
+    <p class="text-center mb-4">
+        Laporan Anda akan diproses maksimal dalam 3 x 24 jam sejak diterima
     </p>
 
     <a href="{{ route('report.myreport', ['status' => 'pending']) }}"

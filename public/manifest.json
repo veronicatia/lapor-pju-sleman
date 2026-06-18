@@ -1,8 +1,26 @@
 {
-  "name": "SIPJU",
-  "short_name": "SIPJU",
+  "name": "LAPOR PJU Sleman",
+  "short_name": "LAPOR PJU",
+  "description": "Aplikasi pelaporan Lampu Penerangan Jalan Umum Kabupaten Sleman",
+
   "start_url": "/",
+  "scope": "/",
+
   "display": "standalone",
-  "theme_color": "#0d6efd",
-  "background_color": "#ffffff"
+
+  "background_color": "#ffffff",
+  "theme_color": "#0b2a5b",
+
+  "icons": [
+    {
+      "src": "/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }

@@ -23,11 +23,18 @@ class ResidentController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
-    {
-        $residents = $this->residentRepository->getAllResidents()->load('user');
-        return view('pages.admin.resident.index', compact('residents'));
-    }
+    public function index(Request $request)
+{
+    $perPage = $request->get('per_page', 10);
+
+    $residents = $this->residentRepository
+        ->getAllResidents($perPage);
+
+    return view(
+        'pages.admin.resident.index',
+        compact('residents')
+    );
+}
 
     /**
      * Show the form for creating a new resource.

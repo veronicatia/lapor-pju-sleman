@@ -10,6 +10,8 @@ RUN apt-get update && apt-get install -y \
 RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd pdo pdo_pgsql
 
+RUN docker-php-ext-install gd
+
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
@@ -22,4 +24,3 @@ EXPOSE 10000
 
 CMD php artisan serve --host 0.0.0.0 --port $PORT
 
-RUN docker-php-ext-install gd

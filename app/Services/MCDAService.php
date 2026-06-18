@@ -14,11 +14,9 @@ class MCDAService
     // Ambil laporan
     $report = Report::find($reportId);
 
-    // JIKA BUKAN AREA GELAP → STOP
-
-    if ($report->report_category_id !== 7) {
-      return;
-    }
+    if (!in_array($report->report_category_id, [7, 3])) {
+    return;
+}
 
     /* =====================
      * C1 — Jalan terdekat
@@ -50,7 +48,7 @@ class MCDAService
           )
         ) AS d
         FROM reports r
-        JOIN fasum f
+        JOIN fasum2 f
           ON ST_DWithin(
             r.geom,
             f.geom,
@@ -115,8 +113,8 @@ class MCDAService
     $total = $c1 + $c2 + $c3 + $c4;
 
     $priority = match (true) {
-      $total >= 9 => 'tinggi',
-      $total >= 5 => 'sedang',
+      $total >= 10 => 'tinggi',
+      $total >= 7 => 'sedang',
       default => 'rendah',
     };
 

@@ -565,26 +565,60 @@ textarea.form-control {
 
 
 
-.badge-status {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    background-color: #16752B;
-    color: #fff;
-    padding: 8px 12px;
-    border-radius: 18px;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.badge-status.on-process {
+.badge-pending {
+    display: flex;
+    align-items: center;
     background-color: #FFEBCC;
     color: #FEAC30;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+    width: fit-content;
 }
 
-.badge-status.done {
-    background-color: #16752B;
+.badge-success {
+    display: flex;
+    align-items: center;
+    background-color: #EAFBED;
+    color: #16752B;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+    width: fit-content;
 }
+
+/* TAMBAHAN (biar lengkap semua status) */
+.badge-rejected {
+    display: flex;
+    align-items: center;
+    background-color: #FEE2E2;
+    color: #DC2626;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+    width: fit-content;
+}
+
+.badge-progress {
+    display: flex;
+    align-items: center;
+    background-color: #E0F2FE;
+    color: #0284C7;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 18px;
+    gap: 8px;
+    width: fit-content;
+}
+
+
 
 .icon {
     width: 18px;

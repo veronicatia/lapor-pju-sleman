@@ -6,23 +6,29 @@ use App\Models\User;
 use App\Models\Resident;
 use App\Interfaces\ResidentRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Eloquent\Collection; // Optional: untuk type hinting
 
 class ResidentRepository implements ResidentRepositoryInterface
 {
-    public function getAllResidents()
-    {
-        // Hanya ambil resident dengan user aktif (tidak di-soft delete)
-        return Resident::whereHas('user', function($query) {
-            $query->whereNull('deleted_at');
-        })
-        ->with(['user' => function($query) {
-            $query->select(['id', 'name', 'email', 'created_at', 'deleted_at']);
-        }])
-        ->latest()
-        ->get();
-    }
+    public function getAllResidents($perPage = 10)
+{
+    return Resident::whereHas('user', function($query) {
+        $query->whereNull('deleted_at');
+    })
+    ->with(['user' => function($query) {
+        $query->select([
+            'id',
+            'name',
+            'email',
+            'created_at',
+            'deleted_at'
+        ]);
+    }])
+    ->latest()
+    ->paginate($perPage);
+}
 
-    public function getResidentById(int $id)
+    public function getResidentById(int $id): ?Resident
     {
         return Resident::whereHas('user', function($query) {
             $query->whereNull('deleted_at');
@@ -33,7 +39,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         ->find($id);
     }
 
-    public function getResidentWithTrashed(int $id)
+    public function getResidentWithTrashed(int $id): ?Resident
     {
         // Untuk keperluan tertentu yang perlu data termasuk yang di-soft delete
         return Resident::with(['user' => function($query) {
@@ -41,7 +47,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         }])->find($id);
     }
 
-    public function createResident(array $data)
+    public function createResident(array $data): Resident
     {
         // Validasi email unik
         if (User::where('email', $data['email'])->exists()) {
@@ -67,7 +73,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         return $resident->load('user');
     }
 
-    public function updateResident(int $id, array $data)
+    public function updateResident(int $id, array $data): Resident
     {
         $resident = $this->getResidentById($id);
         
@@ -109,7 +115,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         return $resident->load('user');
     }
 
-    public function deleteResident(int $id)
+    public function deleteResident(int $id): bool
     {
         $resident = Resident::with(['user' => function($query) {
             $query->withTrashed();
@@ -132,7 +138,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         return true;
     }
 
-    public function restoreResident(int $id)
+    public function restoreResident(int $id): Resident
     {
         $resident = Resident::withTrashed()
             ->with(['user' => function($query) {
@@ -157,7 +163,7 @@ class ResidentRepository implements ResidentRepositoryInterface
         return $resident->load('user');
     }
 
-    public function forceDeleteResident(int $id)
+    public function forceDeleteResident(int $id): bool
     {
         $resident = Resident::withTrashed()
             ->with(['user' => function($query) {
@@ -180,14 +186,14 @@ class ResidentRepository implements ResidentRepositoryInterface
         return true;
     }
 
-    public function getActiveResidentsCount()
+    public function getActiveResidentsCount(): int
     {
         return Resident::whereHas('user', function($query) {
             $query->whereNull('deleted_at');
         })->count();
     }
 
-    public function searchResidents(string $keyword)
+    public function searchResidents(string $keyword): Collection
     {
         return Resident::whereHas('user', function($query) use ($keyword) {
             $query->whereNull('deleted_at')
@@ -200,4 +206,6 @@ class ResidentRepository implements ResidentRepositoryInterface
         ->latest()
         ->get();
     }
+    
+    
 }

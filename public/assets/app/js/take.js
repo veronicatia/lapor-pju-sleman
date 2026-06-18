@@ -1,32 +1,107 @@
-var video = document.querySelector("#video-webcam");
+var video = null;
+var currentStream = null;
+var currentFacingMode = "environment";
 
-navigator.getUserMedia = navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia ||
-    navigator.msGetUserMedia || navigator.oGetUserMedia;
+function initCamera() {
 
-if (navigator.getUserMedia) {
-    navigator.getUserMedia({
-        video: true
-    }, handleVideo, videoError);
+    video = document.getElementById("video-webcam");
+
+    if (!video) {
+        console.error("Video element tidak ditemukan");
+        return;
+    }
+
+    startCamera();
 }
 
-function handleVideo(stream) {
-    video.srcObject = stream;
+async function startCamera() {
+
+    try {
+
+        video = document.getElementById("video-webcam");
+
+        if (!video) {
+            console.log("Video element tidak ditemukan");
+            return;
+        }
+
+        // STOP kamera lama (WAJIB)
+        if (currentStream) {
+
+            currentStream.getTracks().forEach(function(track) {
+                track.stop();
+            });
+
+            currentStream = null;
+
+        }
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+                facingMode: {
+                    ideal: currentFacingMode
+                }
+            },
+            audio: false
+        });
+
+        currentStream = stream;
+
+        video.srcObject = stream;
+
+        await video.play();
+
+    } catch (err) {
+
+        console.error(err);
+
+        alert(
+            err.name + "\n" +
+            err.message
+        );
+
+    }
+
 }
 
-function videoError(e) {
-    alert("Izinkan menggunakan webcam untuk demo!");
+window.addEventListener("beforeunload", function () {
+
+    if (currentStream) {
+
+        currentStream.getTracks().forEach(function(track) {
+            track.stop();
+        });
+
+    }
+
+});
+
+function switchCamera() {
+
+    if (currentFacingMode === "environment") {
+        currentFacingMode = "user";
+    } else {
+        currentFacingMode = "environment";
+    }
+
+    startCamera();
 }
 
 function takeSnapshot() {
-    var canvas = document.createElement('canvas');
-    var context = canvas.getContext('2d');
-    var video = document.getElementById('video-webcam');
+
+    var canvas = document.createElement("canvas");
+    var context = canvas.getContext("2d");
+
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
-    context.drawImage(video, 0, 0);
-    var dataURL = canvas.toDataURL('image/png');
-    localStorage.setItem('image', dataURL);
 
-    window.location.href = '/preview';
+    context.drawImage(video, 0, 0);
+
+    var dataURL = canvas.toDataURL("image/png");
+
+    localStorage.setItem("image", dataURL);
+
+    window.location.href = "/preview";
 }
 
+window.addEventListener("DOMContentLoaded", initCamera);

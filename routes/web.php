@@ -58,14 +58,26 @@ Route::prefix('admin')
         Route::get('/report-status/{reportId}/create', [ReportStatusController::class, 'create'])->name('report-status.create');
         Route::resource('/report-status', ReportStatusController::class);
         Route::get('/report-export', [ReportController::class, 'export'])->name('report.export');
+        
     });
 
 //MAP DATA
 Route::get('/map/data', [MapDataController::class, 'data'])->name('app.map.data');
+Route::get('/map/area-gelap', [MapController::class, 'dataAreaGelap'])
+    ->name('admin.map.area');
+Route::get('/map/gangguan-pju', [MapController::class, 'dataGangguanPJU'])
+    ->name('admin.map.gangguan');
 Route::get('/app/map', [MapDataController::class, 'index'])->name('app.map');
 Route::get('/admin/map/reports', [MapController::class, 'geojson'])->name('admin.map.reports');
 Route::get('/admin/map/data', [MapController::class, 'data'])->name('admin.map.data');
-
+Route::get(
+    '/admin/map-data',
+    [DashboardController::class, 'mapData']
+)->name('admin.map.data');
+Route::get(
+    '/admin/map-data-pju',
+    [DashboardController::class, 'mapDataPJU']
+)->name('admin.map.data.pju');
 Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])
     ->name('password.request');
 
@@ -91,3 +103,9 @@ Route::get('/test-map', function () {
         FROM reports
     ");
 });
+
+Route::view('/offline', 'offline');
+
+Route::post('/check-email', [RegisterController::class, 'checkEmail'])
+    ->name('check.email');
+

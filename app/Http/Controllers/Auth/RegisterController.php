@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRegisterRequest;
 use App\Interfaces\ResidentRepositoryInterface;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use App\Models\User; // Tambahkan ini
 
 class RegisterController extends Controller
 {
@@ -60,5 +62,14 @@ class RegisterController extends Controller
                 ->withInput()
                 ->withErrors(['general' => $errorMessage . 'Silakan coba lagi.']);
         }
+    }
+    
+    public function checkEmail(Request $request)
+    {
+        $exists = User::where('email', $request->email)->exists();
+
+        return response()->json([
+            'exists' => $exists
+        ]);
     }
 }

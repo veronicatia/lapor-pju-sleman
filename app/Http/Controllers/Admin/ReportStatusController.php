@@ -96,6 +96,7 @@ class ReportStatusController extends Controller
 
         return redirect()->route('admin.report.show', $request->report_id);
     }
+    
 
     /**
      * Remove the specified resource from storage.

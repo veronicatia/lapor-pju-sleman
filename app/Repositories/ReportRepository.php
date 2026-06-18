@@ -205,4 +205,13 @@ class ReportRepository implements ReportRepositoryInterface
 
         return $report->delete();
     }
+    
+   public function getReportsByDateRange($startDate, $endDate)
+{
+    return Report::whereBetween('created_at', [
+        $startDate,
+        $endDate
+    ])->latest()->get();
+}
+    
 }
